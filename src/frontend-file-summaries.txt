@@ -1,0 +1,20 @@
+{
+  "frontend/src/App.tsx": "Main application component that orchestrates the magic wand torch experience with gesture controls, torch overlay, user preferences, authentication, and profile setup modal.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching and saving user profiles and preferences from the backend canister.",
+  "frontend/src/hooks/usePreferences.ts": "Custom hook that manages user preferences with dual storage (localStorage for anonymous users, backend for authenticated users) and exposes sync status.",
+  "frontend/src/hooks/usePointerFlickGesture.ts": "Hook that detects quick swipe/flick gestures from pointer or touch events and triggers callbacks with direction information.",
+  "frontend/src/hooks/useDeviceShakeGesture.ts": "Hook that manages device motion permission, detects shake gestures via accelerometer data, and provides live acceleration magnitude for calibration.",
+  "frontend/src/hooks/useWandPointer.ts": "Hook that tracks pointer/touch position as normalized coordinates for the torch overlay to follow.",
+  "frontend/src/hooks/useDeviceFlashlight.ts": "Hook that attempts to control the device's real camera flashlight using MediaStream API with torch constraints, handling permissions and errors gracefully; fixed TypeScript errors by extending MediaTrackCapabilities interface to include torch property.",
+  "frontend/src/components/BrandHeader.tsx": "Header component displaying the magic wand icon and app title with graceful fallback if the image fails to load.",
+  "frontend/src/components/TorchOverlay.tsx": "Visual overlay component that renders a radial gradient spotlight effect following the pointer position, responding to torch on/off state and intensity.",
+  "frontend/src/components/TorchControls.tsx": "Control panel component with torch toggle button, intensity slider, gesture enable switch, and device flashlight toggle; fixed by removing non-existent FlameOff icon and using opacity to show off state.",
+  "frontend/src/components/StatusPill.tsx": "Reusable badge component for displaying status information with different visual variants (active, inactive, neutral).",
+  "frontend/src/components/GestureSetupSection.tsx": "In-page section explaining gesture controls, showing permission states, and providing live calibration view with acceleration magnitude display.",
+  "frontend/src/components/DeviceFlashlightToggle.tsx": "Toggle component for enabling device flashlight with support detection, permission handling, and error messaging.",
+  "frontend/src/components/AuthSyncBanner.tsx": "Banner component prompting anonymous users to sign in for cross-device preference syncing.",
+  "frontend/src/components/LoginButton.tsx": "Authentication button component using Internet Identity with proper state management and cache clearing on logout.",
+  "frontend/src/components/ProfileSetupModal.tsx": "Modal dialog that prompts new authenticated users to enter their name for profile creation.",
+  "frontend/src/index.css": "Global styles with warm mystical OKLCH color palette (amber/orange tones) for both light and dark modes, avoiding blue/purple dominance.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the theme with warm mystical color tokens and custom font family."
+}

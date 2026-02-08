@@ -1,0 +1,160 @@
+{
+  "kind": "build_request",
+  "title": "Gesture-controlled magic-wand torch app",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a single-page UI that presents a “magic wand” torch experience with clear controls: (a) connect/enable gesture controls, (b) toggle torch/light ON/OFF, (c) adjust brightness/intensity, and (d) show current status (ON/OFF, intensity, gesture input active). All user-facing text must be in English.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "I want to create an app for using torch like magic wand with gesture"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can open the app and see a wand/torch screen with an obvious ON/OFF state.",
+        "User can change intensity (e.g., slider or +/-) and the visual torch effect updates immediately.",
+        "UI shows whether gesture control is enabled/active and displays basic feedback when a gesture is recognized (e.g., “Gesture: Flick Up”)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement gesture recognition suitable for web/mobile browsers, supporting at minimum: (1) swipe/flick gesture (mouse/touch) to toggle torch ON/OFF, and (2) device “shake” gesture (DeviceMotionEvent) as an alternate toggle when supported. Include an in-app “Gesture Setup” section that explains permissions needed (motion access) and provides a simple calibration/test view.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "torch like magic wand with gesture"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On desktop: a quick swipe/flick (touchpad/mouse drag) toggles torch state.",
+        "On mobile browsers that support it: after granting motion permission, shaking the device toggles torch state.",
+        "Calibration/test view shows live gesture input indicators (e.g., acceleration magnitude) and whether motion permission is granted/denied.",
+        "If motion APIs are unavailable/denied, the app gracefully falls back to touch/mouse gestures and shows a clear English message."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement the torch/light effect as a visual “flashlight cone” overlay on the page (e.g., radial gradient / vignette) that follows the wand pointer (mouse position on desktop, touch position on mobile). When ON, the light cone is visible and responds to intensity; when OFF, the overlay is darkened/neutral.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "torch like magic wand"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When torch is ON, a visible light cone/spotlight appears and moves with the pointer/touch.",
+        "When torch is OFF, the light cone disappears (or the scene returns to normal/dim state).",
+        "Increasing intensity makes the light effect brighter/larger in a noticeable way."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Attempt to control the device’s real camera torch/flashlight when supported by the browser/device using camera APIs (getUserMedia and torch constraints). Provide a toggle “Use device flashlight (if available)” with clear permission prompts and safe fallback to the on-screen torch effect when unsupported or denied.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "torch"
+        ]
+      },
+      "acceptanceCriteria": [
+        "If the device/browser supports torch constraints and the user grants camera permission, enabling the option turns on the device flashlight and toggling OFF turns it off.",
+        "If unsupported/permission denied, the option is disabled or shows an English explanation, and the on-screen torch effect continues to work.",
+        "App does not crash if camera access fails; errors are handled and surfaced as user-friendly messages."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Persist user preferences (gesture enabled, chosen gesture mapping if applicable, intensity default, and “use device flashlight” preference) per signed-in user. Store preferences in the Motoko canister keyed by the caller’s principal. If the user is not signed in, store preferences locally in the browser and offer a clear sign-in prompt to sync settings.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "create an app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Signed-in users: preferences are saved to the backend and restored on reload and across devices/sessions.",
+        "Signed-out users: preferences persist via local storage and restore on reload in the same browser.",
+        "There is a clear English indicator whether settings are “Saved locally” or “Synced to account”."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add a coherent visual theme for the app (colors, typography, layout) that feels “magic wand / mystical” but stays readable and accessible. Apply the theme consistently across the main screen, gesture setup, and settings. Do not use a blue/purple-dominant palette.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "magic wand"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Theme is applied consistently (background, controls, typography) and remains accessible (sufficient contrast for text and controls).",
+        "Palette is not predominantly blue/purple.",
+        "The UI looks intentional (not default-styled) and matches the magic/mystical concept."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add static generated image assets for the UI (e.g., wand icon and subtle magical texture background) and render them from frontend/public/assets/generated in the interface (e.g., as an app icon/hero motif and optional background layer).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "magic wand"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are used in the UI.",
+        "App still functions if images fail to load (graceful fallback)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (no additional backend services).",
+    "Do not modify files under frontend immutablePaths; compose them instead of editing.",
+    "Use English for all user-facing text."
+  ],
+  "nonGoals": [
+    "Building a native iOS/Android app (this is a web app).",
+    "Real-time multiplayer or chat features.",
+    "Third-party authentication providers other than Internet Identity."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Stylized magic wand icon, flat illustration, warm palette (wand-icon.dim_256x256.png)",
+      "Subtle mystical paper/parchment texture background, low-contrast, seamless (mystic-texture-bg.dim_1920x1080.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

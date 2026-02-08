@@ -1,0 +1,209 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Gesture-controlled magic-wand torch (frontend-only)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build a single-page wand/torch UI with clear controls for gesture enable, ON/OFF, intensity, and live status/feedback (English only).",
+      "acceptanceCriteria": [
+        "User can open the app and see a wand/torch screen with an obvious ON/OFF state.",
+        "User can change intensity (e.g., slider or +/-) and the visual torch effect updates immediately.",
+        "UI shows whether gesture control is enabled/active and displays basic feedback when a gesture is recognized (e.g., “Gesture: Flick Up”)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the single-page UI layout and state wiring: torch ON/OFF, intensity control, gesture enable toggle, status panel, and last-recognized gesture label (all user-facing text in English). Include a small settings area that links to the in-page Gesture Setup section (no additional routes)."
+        },
+        {
+          "path": "frontend/src/components/TorchControls.tsx",
+          "operation": "create",
+          "description": "Implement a focused control panel component (toggle, intensity slider/stepper, gesture enable toggle, device flashlight toggle) used by the main screen. Ensure controls are accessible (labels, keyboard focus)."
+        },
+        {
+          "path": "frontend/src/components/StatusPill.tsx",
+          "operation": "create",
+          "description": "Add a reusable status display component for ON/OFF, intensity value, gesture active state, and save-state indicator (local vs synced)."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Ensure the app renders the newly created App component and that global providers remain intact."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement swipe/flick and device shake gestures with an in-app Gesture Setup section including permissions guidance and a calibration/test view with live indicators and graceful fallback messaging.",
+      "acceptanceCriteria": [
+        "On desktop: a quick swipe/flick (touchpad/mouse drag) toggles torch state.",
+        "On mobile browsers that support it: after granting motion permission, shaking the device toggles torch state.",
+        "Calibration/test view shows live gesture input indicators (e.g., acceleration magnitude) and whether motion permission is granted/denied.",
+        "If motion APIs are unavailable/denied, the app gracefully falls back to touch/mouse gestures and shows a clear English message."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/usePointerFlickGesture.ts",
+          "operation": "create",
+          "description": "Create a hook to detect quick swipe/flick gestures from pointer/touch events and emit a toggle intent plus a human-readable label (e.g., “Flick Up”)."
+        },
+        {
+          "path": "frontend/src/hooks/useDeviceShakeGesture.ts",
+          "operation": "create",
+          "description": "Create a hook that (1) checks DeviceMotionEvent support, (2) requests motion permission when required (iOS), (3) listens for motion events, and (4) computes a simple acceleration magnitude for shake detection and live display."
+        },
+        {
+          "path": "frontend/src/components/GestureSetupSection.tsx",
+          "operation": "create",
+          "description": "Create the in-page “Gesture Setup” section: explain required permissions in English, provide a permission request button when needed, show support/permission status, and render a calibration/test view with live acceleration magnitude and last shake event."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the gesture hooks into the main state so flick and shake can toggle torch when gestures are enabled. Display last-recognized gesture feedback and show clear fallback messaging when motion APIs are unsupported/denied."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Render an on-screen flashlight cone/vignette overlay that follows pointer/touch position and responds to ON/OFF and intensity changes.",
+      "acceptanceCriteria": [
+        "When torch is ON, a visible light cone/spotlight appears and moves with the pointer/touch.",
+        "When torch is OFF, the light cone disappears (or the scene returns to normal/dim state).",
+        "Increasing intensity makes the light effect brighter/larger in a noticeable way."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/TorchOverlay.tsx",
+          "operation": "create",
+          "description": "Create a visual overlay component that renders a spotlight/flashlight cone effect (e.g., radial gradient + vignette) and updates based on torch ON/OFF, intensity, and current pointer/touch position."
+        },
+        {
+          "path": "frontend/src/hooks/useWandPointer.ts",
+          "operation": "create",
+          "description": "Create a hook that tracks the current wand pointer position (mouse on desktop, touch on mobile) and exposes normalized/px coordinates for the TorchOverlay to follow."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire TorchOverlay and useWandPointer into the single-page UI so the light effect follows the pointer/touch and reacts immediately to intensity and ON/OFF state."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Attempt to control the device’s real flashlight via camera APIs when available, with a “Use device flashlight” toggle, permission prompts, and safe fallback to on-screen effect.",
+      "acceptanceCriteria": [
+        "If the device/browser supports torch constraints and the user grants camera permission, enabling the option turns on the device flashlight and toggling OFF turns it off.",
+        "If unsupported/permission denied, the option is disabled or shows an English explanation, and the on-screen torch effect continues to work.",
+        "App does not crash if camera access fails; errors are handled and surfaced as user-friendly messages."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useDeviceFlashlight.ts",
+          "operation": "create",
+          "description": "Implement a hook to manage device flashlight attempts: request camera permission, acquire a stream, detect torch constraint support, apply/clear torch constraints, and expose capability/permission/error state for UI messaging (fallback remains the on-screen overlay)."
+        },
+        {
+          "path": "frontend/src/components/DeviceFlashlightToggle.tsx",
+          "operation": "create",
+          "description": "Create a UI toggle component that surfaces: availability, permission state, and user-friendly English errors. Use the camera component’s useCamera hook to help start/stop camera preview and permissions flow; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the “Use device flashlight (if available)” toggle into app state: when enabled and supported, attempt to turn on the real flashlight; otherwise disable/show explanation and keep on-screen torch working."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Persist preferences locally when signed out and sync preferences to the Motoko canister when signed in; show clear local-vs-synced indicator and a sign-in prompt for syncing.",
+      "acceptanceCriteria": [
+        "Signed-in users: preferences are saved to the backend and restored on reload and across devices/sessions.",
+        "Signed-out users: preferences persist via local storage and restore on reload in the same browser.",
+        "There is a clear English indicator whether settings are “Saved locally” or “Synced to account”."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/usePreferences.ts",
+          "operation": "create",
+          "description": "Create a preferences hook that (1) loads/saves preferences to localStorage when anonymous, (2) loads/saves preferences via the backend actor when authenticated, (3) merges defaults safely, and (4) exposes a “Saved locally” vs “Synced to account” indicator."
+        },
+        {
+          "path": "frontend/src/components/AuthSyncBanner.tsx",
+          "operation": "create",
+          "description": "Add a small banner/prompt shown when signed out explaining settings are saved locally and offering a sign-in action to sync settings. Use the authorization component guidance for Internet Identity login/logout patterns; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Implement a login/logout button using the authorization component’s recommended approach (useInternetIdentity + clear cached data on logout); verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire usePreferences into the UI controls (gestures enabled, default intensity, use device flashlight preference). Show the save-state indicator and render the sign-in prompt when not authenticated."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Apply a consistent, accessible mystical theme (not blue/purple-dominant) across the main screen, gesture setup, and settings.",
+      "acceptanceCriteria": [
+        "Theme is applied consistently (background, controls, typography) and remains accessible (sufficient contrast for text and controls).",
+        "Palette is not predominantly blue/purple.",
+        "The UI looks intentional (not default-styled) and matches the magic/mystical concept."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Define global theme tokens and base styles (e.g., warm parchment + gold/ember accents, readable typography, focus rings, control styling). Ensure the palette is not predominantly blue/purple and maintains accessible contrast."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend/adjust theme tokens if needed to support the mystical warm palette consistently via Tailwind utility classes (avoid blue/purple-dominant defaults)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Apply the theme consistently in the single-page layout (background layers, typography, spacing) for the main torch screen, Gesture Setup section, and settings area."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add and render the required static generated images (wand icon and mystical texture background) from frontend/public/assets/generated with graceful fallback.",
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are used in the UI.",
+        "App still functions if images fail to load (graceful fallback)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/wand-icon.dim_256x256.png",
+          "operation": "create",
+          "description": "Add the generated image asset file at frontend/public/assets/generated/wand-icon.dim_256x256.png (stylized magic wand icon)."
+        },
+        {
+          "path": "frontend/public/assets/generated/mystic-texture-bg.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated image asset file at frontend/public/assets/generated/mystic-texture-bg.dim_1920x1080.png (subtle seamless mystical texture background)."
+        },
+        {
+          "path": "frontend/src/components/BrandHeader.tsx",
+          "operation": "create",
+          "description": "Create a small brand/header component that displays the wand icon and app title, and optionally layers the mystical texture background behind content with a safe fallback if images fail to load."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Render the generated assets in the UI by wiring in BrandHeader and using the background texture as an optional visual layer, while ensuring the app remains fully usable if assets fail to load."
+        }
+      ]
+    }
+  ]
+}

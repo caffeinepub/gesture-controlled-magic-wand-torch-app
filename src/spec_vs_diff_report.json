@@ -1,0 +1,86 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-08T15:05:13.475Z",
+  "summary": "Diff implements most of the requested magic-wand torch web app features: gesture toggles (pointer flick + device shake), torch cone overlay following pointer/touch with intensity scaling, device flashlight attempt via camera torch constraints with fallbacks, warm mystical theme, generated assets usage, and preference persistence to Motoko keyed by principal with localStorage fallback and a sign-in prompt. Some acceptance-criteria UI elements are not verifiable from the truncated App/GestureSetupSection diffs (notably explicit on-screen status display and live calibration indicators).",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Show current status (ON/OFF, intensity, gesture input active) and display basic feedback when a gesture is recognized in the UI.",
+      "reason": "Although state and components exist (e.g., lastGesture state and StatusPill component), the provided App.tsx diff is truncated before showing the main torch screen layout, so it is not evidenced that these statuses/gesture feedback are actually rendered.",
+      "evidence": [
+        "frontend/src/App.tsx (truncated)",
+        "frontend/src/components/StatusPill.tsx"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Gesture Setup calibration/test view should show live gesture input indicators (e.g., acceleration magnitude) and whether motion permission is granted/denied.",
+      "reason": "GestureSetupSection receives accelerationMagnitude/permissionState/lastShake props, but the file is truncated before confirming that acceleration magnitude (live indicator) and permission state are rendered as required.",
+      "evidence": [
+        "frontend/src/components/GestureSetupSection.tsx (truncated)",
+        "frontend/src/hooks/useDeviceShakeGesture.ts"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Provide a clear English indicator whether settings are “Saved locally” or “Synced to account”.",
+      "reason": "usePreferences tracks a syncStatus ('Saved locally' | 'Synced to account'), and AuthSyncBanner shows a 'saved locally' message when signed out, but the diff does not show any UI element that displays syncStatus generally (especially the 'Synced to account' state) because the main App UI is truncated.",
+      "evidence": [
+        "frontend/src/hooks/usePreferences.ts",
+        "frontend/src/components/AuthSyncBanner.tsx",
+        "frontend/src/App.tsx (truncated)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "User profile creation/setup modal and related backend profile storage APIs.",
+      "reason": "BuildRequest does not ask for user profiles (name collection) or a profile setup flow; it only requires per-user preference persistence.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "description": "Access control initialization via a secret admin token passed in URL parameter (caffeineAdminToken) and authorization mixins.",
+      "reason": "BuildRequest constraints require a single Motoko actor and preference storage keyed by principal, but do not request an admin-token-based access control bootstrapping mechanism.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    }
+  ],
+  "confidence": 0.63,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AuthSyncBanner.tsx",
+    "frontend/src/components/BrandHeader.tsx",
+    "frontend/src/components/DeviceFlashlightToggle.tsx",
+    "frontend/src/components/GestureSetupSection.tsx",
+    "frontend/src/components/LoginButton.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/components/StatusPill.tsx",
+    "frontend/src/components/TorchControls.tsx",
+    "frontend/src/components/TorchOverlay.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useDeviceFlashlight.ts",
+    "frontend/src/hooks/useDeviceShakeGesture.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/usePointerFlickGesture.ts",
+    "frontend/src/hooks/usePreferences.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useWandPointer.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

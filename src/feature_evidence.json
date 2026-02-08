@@ -1,0 +1,161 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-single-page-ui-that-presents-a-magic-wand-torch-experience-with-clear-controls-a-connect-enable-gesture-controls-b-toggle-torch-light-on-off-c-adjust-brightness-intensity-and-d-show-current-status-on-off-intensity-gesture-input-active-all-user-facing-text-must-be-in-english",
+      "featureTitle": "Create a single-page UI that presents a “magic wand” torch experience with clear controls: (a) connect/enable gesture controls, (b) toggle torch/light ON/OFF, (c) adjust brightness/intensity, and (d) show current status (ON/OFF, intensity, gesture input active). All user-facing text must be in English.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/StatusPill.tsx",
+        "frontend/src/components/TorchControls.tsx",
+        "frontend/src/main.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-gesture-recognition-suitable-for-web-mobile-browsers-supporting-at-minimum-1-swipe-flick-gesture-mouse-touch-to-toggle-torch-on-off-and-2-device-shake-gesture-devicemotionevent-as-an-alternate-toggle-when-supported-include-an-in-app-gesture-setup-section-that-explains-permissions-needed-motion-access-and-provides-a-simple-calibration-test-view",
+      "featureTitle": "Implement gesture recognition suitable for web/mobile browsers, supporting at minimum: (1) swipe/flick gesture (mouse/touch) to toggle torch ON/OFF, and (2) device “shake” gesture (DeviceMotionEvent) as an alternate toggle when supported. Include an in-app “Gesture Setup” section that explains permissions needed (motion access) and provides a simple calibration/test view.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/GestureSetupSection.tsx",
+        "frontend/src/hooks/useDeviceShakeGesture.ts",
+        "frontend/src/hooks/usePointerFlickGesture.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-torch-light-effect-as-a-visual-flashlight-cone-overlay-on-the-page-e-g-radial-gradient-vignette-that-follows-the-wand-pointer-mouse-position-on-desktop-touch-position-on-mobile-when-on-the-light-cone-is-visible-and-responds-to-intensity-when-off-the-overlay-is-darkened-neutral",
+      "featureTitle": "Implement the torch/light effect as a visual “flashlight cone” overlay on the page (e.g., radial gradient / vignette) that follows the wand pointer (mouse position on desktop, touch position on mobile). When ON, the light cone is visible and responds to intensity; when OFF, the overlay is darkened/neutral.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/TorchOverlay.tsx",
+        "frontend/src/hooks/useWandPointer.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-attempt-to-control-the-device-s-real-camera-torch-flashlight-when-supported-by-the-browser-device-using-camera-apis-getusermedia-and-torch-constraints-provide-a-toggle-use-device-flashlight-if-available-with-clear-permission-prompts-and-safe-fallback-to-the-on-screen-torch-effect-when-unsupported-or-denied",
+      "featureTitle": "Attempt to control the device’s real camera torch/flashlight when supported by the browser/device using camera APIs (getUserMedia and torch constraints). Provide a toggle “Use device flashlight (if available)” with clear permission prompts and safe fallback to the on-screen torch effect when unsupported or denied.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/DeviceFlashlightToggle.tsx",
+        "frontend/src/hooks/useDeviceFlashlight.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-persist-user-preferences-gesture-enabled-chosen-gesture-mapping-if-applicable-intensity-default-and-use-device-flashlight-preference-per-signed-in-user-store-preferences-in-the-motoko-canister-keyed-by-the-caller-s-principal-if-the-user-is-not-signed-in-store-preferences-locally-in-the-browser-and-offer-a-clear-sign-in-prompt-to-sync-settings",
+      "featureTitle": "Persist user preferences (gesture enabled, chosen gesture mapping if applicable, intensity default, and “use device flashlight” preference) per signed-in user. Store preferences in the Motoko canister keyed by the caller’s principal. If the user is not signed in, store preferences locally in the browser and offer a clear sign-in prompt to sync settings.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AuthSyncBanner.tsx",
+        "frontend/src/components/LoginButton.tsx",
+        "frontend/src/hooks/usePreferences.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-coherent-visual-theme-for-the-app-colors-typography-layout-that-feels-magic-wand-mystical-but-stays-readable-and-accessible-apply-the-theme-consistently-across-the-main-screen-gesture-setup-and-settings-do-not-use-a-blue-purple-dominant-palette",
+      "featureTitle": "Add a coherent visual theme for the app (colors, typography, layout) that feels “magic wand / mystical” but stays readable and accessible. Apply the theme consistently across the main screen, gesture setup, and settings. Do not use a blue/purple-dominant palette.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-static-generated-image-assets-for-the-ui-e-g-wand-icon-and-subtle-magical-texture-background-and-render-them-from-frontend-public-assets-generated-in-the-interface-e-g-as-an-app-icon-hero-motif-and-optional-background-layer",
+      "featureTitle": "Add static generated image assets for the UI (e.g., wand icon and subtle magical texture background) and render them from frontend/public/assets/generated in the interface (e.g., as an app icon/hero motif and optional background layer).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/BrandHeader.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
